@@ -3,3 +3,7 @@ node_modules/
 *.log
 android/.gradle/
 android/local.properties
+
+# Local backups and source audio
+backup/
+audio/

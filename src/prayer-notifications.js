@@ -1,6 +1,8 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { PrayerTimes, Coordinates, CalculationMethod } from 'adhan';
+
+const AdhanScheduler = registerPlugin('AdhanScheduler');
 
 const prayers = [
   ['الفجر', 'fajr'],
@@ -37,6 +39,7 @@ export async function schedulePrayerNotifications(lat, lon) {
   const coordinates = new Coordinates(lat, lon);
   const params = CalculationMethod.Egyptian();
   const notifications = [];
+  const alarms = [];
   const now = new Date();
 
   for (let day = 0; day < 7; day++) {
@@ -62,6 +65,11 @@ export async function schedulePrayerNotifications(lat, lon) {
             allowWhileIdle: true
           }
         });
+
+        alarms.push({
+          at: prayerDate.getTime(),
+          name
+        });
       }
     });
   }
@@ -69,6 +77,8 @@ export async function schedulePrayerNotifications(lat, lon) {
   const result = await LocalNotifications.schedule({
     notifications
   });
+
+  await AdhanScheduler.scheduleAdhans({ alarms });
 
   return result.notifications.length;
 }
