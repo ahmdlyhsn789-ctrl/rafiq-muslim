@@ -1,0 +1,59 @@
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080f0d;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding:18px;
+}
+header{text-align:center;padding:18px 0 25px}
+.brand{font-size:27px;font-weight:bold;color:#e8c77d}
+header p{color:#a9b5ae;font-size:13px}
+.welcome,.prayer{
+ background:linear-gradient(145deg,#172b23,#101a16);
+ border:1px solid #b9975144;
+ border-radius:22px;
+ padding:23px 18px;
+ margin-bottom:20px;
+ box-shadow:0 8px 25px #0006;
+}
+.welcome{text-align:center}
+.welcome span{color:#d8bd7c;font-size:13px}
+h1{font-size:23px;color:#f1d99c}
+.welcome p{color:#aab8af}
+h2{color:#e5c77f;font-size:20px}
+#date{color:#aeb9b1;font-size:13px}
+#next-prayer{color:#f3d58f;text-align:center;margin:22px 0}
+.prayer-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.prayer-grid div{
+ background:#0b1712;
+ border:1px solid #c6a45a44;
+ border-radius:13px;
+ text-align:center;
+ padding:14px 5px;
+}
+.prayer-grid b{display:block;color:#e7c77c;margin-bottom:8px}
+.prayer-grid span{font-size:14px}
+.menu{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.menu button{
+ background:#14251d;
+ color:#f0d28d;
+ border:1px solid #c6a45a66;
+ border-radius:15px;
+ padding:20px 8px;
+ font-size:16px;
+}
+footer{
+ text-align:center;
+ color:#bba36d;
+ font-size:13px;
+ padding:25px 5px;
+}
